@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choco Cakes</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      color: #f5e6d3;
+      overflow-x: hidden;
+    }
+
+    /* Sliding background images always visible */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1605472561218-8c7d8c8f1c4a?w=1600&auto=format&fit=crop') center/cover no-repeat;
+      z-index: -3;
+      animation: slideBackground 20s infinite linear;
+      opacity: 0.7;
+    }
+
+    @keyframes slideBackground {
+      0% { background-image: url('https://images.unsplash.com/photo-1605472561218-8c7d8c8f1c4a?w=1600&auto=format&fit=crop'); }
+      33% { background-image: url('https://images.unsplash.com/photo-1542826438-5c3b7b35a2b8?w=1600&auto=format&fit=crop'); }
+      66% { background-image: url('https://images.unsplash.com/photo-1603532648955-039310d9ed75?w=1600&auto=format&fit=crop'); }
+      100% { background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600&auto=format&fit=crop'); }
+    }
+
+    nav {
+      background: rgba(61,31,15,0.85);
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; color: #f5c16c; font-weight: bold; }
+
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav ul li a { text-decoration: none; color: #f5e6d3; padding: 8px 12px; transition: 0.3s; }
+    nav ul li a:hover { background: #f5c16c; color: #3d1f0f; border-radius: 5px; }
+
+    .hero { text-align: center; padding: 100px 20px; position: relative; z-index: 1; }
+    .hero h1 { color: #f5c16c; font-size: 38px; text-shadow: 2px 2px 8px #000; }
+    .hero p { color: #fff8e1; text-shadow: 1px 1px 6px #000; }
+
+    .cakes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; padding: 40px; position: relative; z-index: 1; }
+
+    .cake-card { background: rgba(61,31,15,0.85); border-radius: 15px; padding: 20px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.5); transition: transform 0.4s, box-shadow 0.4s; }
+    .cake-card:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 15px 25px rgba(0,0,0,0.7); }
+    .cake-card img { width: 100%; border-radius: 10px; }
+    .cake-card h3 { color: #f5c16c; margin: 15px 0 5px; }
+
+    .order { padding: 10px 18px; background: #f5c16c; color: #3d1f0f; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+    .order:hover { background: #fff; transform: scale(1.05); }
+
+    footer { background: rgba(61,31,15,0.85); text-align: center; padding: 20px; margin-top: 40px; position: relative; z-index: 1; }
+
+    .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; font-size: 28px; padding: 15px; border-radius: 50%; text-decoration: none; box-shadow: 0 5px 15px rgba(0,0,0,0.4); z-index: 3; }
+
+    @media (max-width: 600px) { .hero h1 { font-size: 28px; } nav ul { margin-top: 10px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>🍫</span> Choco Cakes</div>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#cakes">Cakes</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>Pure Chocolate Happiness</h1>
+  <p>Premium chocolate cakes baked with love</p>
+</section>
+
+<section class="cakes" id="cakes">
+  <div class="cake-card">
+    <img src="https://images.unsplash.com/photo-1603532648955-039310d9ed75?w=800&auto=format&fit=crop" alt="Chocolate Truffle Cake">
+    <h3>Chocolate Truffle</h3>
+    <p>Rs. 2500</p>
+    <button class="order" onclick="orderCake('Chocolate Truffle')">Order Now</button>
+  </div>
+
+  <div class="cake-card">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&auto=format&fit=crop" alt="Chocolate Pancakes">
+    <h3>Chocolate Pan Cakes</h3>
+    <p>Rs. 1800</p>
+    <button class="order" onclick="orderCake('Chocolate Pan Cakes')">Order Now</button>
+  </div>
+
+  <div class="cake-card">
+    <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=800&auto=format&fit=crop" alt="Chocolate Toffee Cake">
+    <h3>Chocolate Toffee Cake</h3>
+    <p>Rs. 2300</p>
+    <button class="order" onclick="orderCake('Chocolate Toffee Cake')">Order Now</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span>Choco Cakes</span> | Order on WhatsApp 📞 0311-1234567
+</footer>
+
+<a href="https://wa.me/923111234567" target="_blank" class="whatsapp">💬</a>
+
+<script>
+  function orderCake(name) {
+    const phone = '923001234567';
+    const msg = `Hello Choco Cakes! I want to order ${name}.`;
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+</script>
+
+</body>
+</html>
